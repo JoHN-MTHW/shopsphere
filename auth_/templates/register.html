@@ -1,0 +1,31 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <div class="register">
+    {% if username_exist %}
+    <p style="text-align: center;">Username Exist</p>
+    {% endif %}
+    {% if password_mismatch %}
+    <p style="text-align: center;">Passwords do not match</p>
+    {% endif %}
+    {% if password_invalid %}
+    <p style="text-align: center;">Password should be minimum 8 characters in length and should contain minimum 1 uppercase characters, minimum 1 number, minimum 1 special character("!@#$%^&*()")</p>
+    {% endif %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="">First Name</label>
+        <input type="text" name="first_name" required>
+        <label for="">Last Name</label>
+        <input type="text" name="last_name" required>
+        <label for="">Email</label>
+        <input type="email" name="email_" required>
+        <label for="">Username</label>
+        <input type="text" name="username" required>
+        <label for="">Password</label>
+        <input type="password" name="password" required>
+        <label for="">Confirm Password</label>
+        <input type="password" name="Confirm" required>
+        <input type="submit">
+    </form>
+  </div>
+{% endblock content %}

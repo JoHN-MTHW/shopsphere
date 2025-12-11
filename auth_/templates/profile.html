@@ -1,0 +1,15 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <div class="profile">
+    <h1>Profile Page</h1>
+    <h2>{{user}}</h2>
+    <h2>{{user.is_authenticated}}</h2>
+    <h2>{{user.first_name}}</h2>
+    <h2>{{user.last_name}}</h2>
+    <h2>{{user.email}}</h2>
+    <a href="">Update Profile</a>
+    <a href="">Reset Password</a>
+    <a href="{% url 'logout_' %}">Log Out</a>
+  </div>
+{% endblock content %}

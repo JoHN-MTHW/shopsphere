@@ -1,0 +1,30 @@
+{% extends "main.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Delivery</h1>
+    <form action="" method="post">
+      {% csrf_token %}
+      {{form.as_p}}
+      <input type="submit" value="Confirm Delivery">
+    </form>
+</div>
+    <hr>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1>Order Details</h1>
+        {% for i in data %}
+        <div style="background: #f9f9f9; padding: 15px; display: inline-block; border-radius: 8px; border: 1px solid #eee;">
+            <p><strong>Username:</strong> {{i.username}}</p>
+            <p><strong>Address:</strong> {{i.delivery_address}}</p>
+            <p><strong>Phone:</strong> {{i.phone}}</p>
+            <div class="product_actions">
+                <a href="{% url 'update' i.id %}">Update</a>
+                <a href="" style="background-color: #dc3545;">Cancel Order</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No active orders.</p>
+        {% endfor %}
+    </div>
+
+{% endblock content %}

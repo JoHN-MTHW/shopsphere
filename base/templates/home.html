@@ -1,0 +1,45 @@
+{% extends "main.html" %}
+{% load static %}
+
+
+
+{% block content %}
+    <center><h1>Home page</h1></center>
+    <div class="category-container">
+      {% for i in category %}
+         <form action="">
+          <input type="submit" value="{{i}}" name="cat" class="category-btn">
+         </form>
+      {% endfor %}
+    </div>
+    <div class="product-grid">
+    {% if all_products %}
+      
+    
+      {% for i in data %}
+      <div class="product-item">
+        {% if trend %}
+          <div class="trend">Trending Now</div>
+        {% endif %}
+        {% if offer %}
+          <div class="offer">25% off</div>
+        {% endif %}
+        <!-- <img src="{% static 'images/default.webp' %}" alt="Logo"> -->
+         <img src="{{i.product_image.url}}" alt="">
+    <h5>
+          {{i.product_name}} <br>
+          {{i.product_desc}} <br>
+          Rs.{{i.product_price}}</h5>
+                <div class="product_actions">
+        <a href="{% url 'add_cart' i.id %}">Add to Cart</a>
+        <a href="">Details</a>
+      </div>
+
+      </div>
+      {% endfor %}
+      {% else %}
+
+      <h1><center>No Match Found</center></h1>
+      {% endif %}
+    </div>
+{% endblock content %}
